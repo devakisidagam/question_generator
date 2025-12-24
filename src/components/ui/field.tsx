@@ -1,31 +1,23 @@
-import { Field as ChakraField } from "@chakra-ui/react"
-import * as React from "react"
+import { Field as ArkField } from '@ark-ui/react';
+import { Box, Text } from '@chakra-ui/react';
 
-export interface FieldProps extends Omit<ChakraField.RootProps, "label"> {
-  label?: React.ReactNode
-  helperText?: React.ReactNode
-  errorText?: React.ReactNode
-  optionalText?: React.ReactNode
+interface FieldProps {
+  label: string;
+  required?: boolean;
+  children: React.ReactNode;
 }
 
-export const Field = React.forwardRef<HTMLDivElement, FieldProps>(
-  function Field(props, ref) {
-    const { label, helperText, errorText, optionalText, ...rest } = props
-    return (
-      <ChakraField.Root ref={ref} {...rest}>
-        {label && (
-          <ChakraField.Label>
-            {label}
-            <ChakraField.RequiredIndicator fallback={optionalText} />
-          </ChakraField.Label>
-        )}
-        {helperText && (
-          <ChakraField.HelperText>{helperText}</ChakraField.HelperText>
-        )}
-        {errorText && (
-          <ChakraField.ErrorText>{errorText}</ChakraField.ErrorText>
-        )}
-      </ChakraField.Root>
-    )
-  },
-)
+export function Field({ label, required, children }: FieldProps) {
+  return (
+    <ArkField.Root>
+      <Box display="flex" alignItems="center" gap={6}>
+        <ArkField.Label>
+          <Text fontWeight="medium">
+            {label} {required && '*'}
+          </Text>
+        </ArkField.Label>
+        <Box flex="1">{children}</Box>
+      </Box>
+    </ArkField.Root>
+  );
+}

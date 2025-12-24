@@ -89,9 +89,7 @@ export default function QuestionGenerator() {
         <VStack as="form" onSubmit={handleSubmit} gap={8} align="stretch">
           <Field
             label="Topic"
-            orientation="horizontal"
             required
-            css={{ '& .chakra-field__label': { minW: '180px', textAlign: 'right' } }}
           >
             <Input
               placeholder="e.g. Our Community"
@@ -110,9 +108,7 @@ export default function QuestionGenerator() {
 
           <Field
             label="Age"
-            orientation="horizontal"
             required
-            css={{ '& .chakra-field__label': { minW: '180px', textAlign: 'right' } }}
           >
             <Input
               placeholder="e.g. 12 years old"
@@ -131,8 +127,6 @@ export default function QuestionGenerator() {
 
           <Field
             label="Reference PDF (optional)"
-            orientation="horizontal"
-            css={{ '& .chakra-field__label': { minW: '180px', textAlign: 'right' } }}
           >
             <Input
               type="file"
@@ -433,7 +427,7 @@ export default function QuestionGenerator() {
 
                                                     {/* Scores */}
                                                     <Text fontSize="xs" color="gray.500">
-                                                      Scores → Depth: {q.scores.question_depth} | Openness: {q.scores.openness} | 
+                                                      Scores → Depth: {q.scores.question_depth} | Openness: {q.scores.openness} |
                                                       Imagination: {q.scores.imagination_stretch} | Real-world: {q.scores.real_world_anchoring}
                                                     </Text>
                                                   </VStack>
